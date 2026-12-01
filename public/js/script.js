@@ -91,7 +91,7 @@ async function listarProdutos() {
     }
 }
 
-async function excluirProdutos(id){
+async function excluirProduto(id){
    
     const confirmou = window.confirm('Deseja realmente excluir esse produto?')
 
