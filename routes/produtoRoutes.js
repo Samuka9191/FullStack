@@ -8,8 +8,8 @@ const ProdutoController  = require("../controllers/produtoController.js");
 routes.get('/', ProdutoController.listar);
 routes.get('/:id', ProdutoController.buscarPorId);
 routes.post('/', ProdutoController.criar);
-routes.put('/', ProdutoController.atualizar);
-routes.delete('/', ProdutoController.excluir);
+routes.put('/:id', ProdutoController.atualizar);
+routes.delete('/:id', ProdutoController.excluir);
 
 
 

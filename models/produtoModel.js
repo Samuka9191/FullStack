@@ -8,7 +8,7 @@ const ProdutoModel = {
         return linhas;
     },
 
-    async buscarPorID(){
+    async buscarPorID(id){
         const [linhas] = await db.query (
             'SELECT id, nome, descricao, preco, criado_em FROM produtos WHERE id = ?',
             [id]
@@ -28,7 +28,7 @@ const ProdutoModel = {
     async atualizar(id, produto){
         const { nome, descricao, preco } = produto
         const [resultado] = await db.query(
-            'UPDATE produtos SET nome = ?, descricao = ?, preco = ?, id = ?',
+            'UPDATE produtos SET nome = ?, descricao = ?, preco = ?  WHERE id = ?',
             [nome, descricao || null, preco, id]
 
         )
