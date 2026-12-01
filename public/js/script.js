@@ -156,8 +156,15 @@ formProduto.addEventListener('submit', async (evento) => {
     }
 });
 
-function prepararEdicao(){
-    
+function prepararEdicao(produto){
+    produtoId.value = produto.id;
+    nome.value = produto.nome;
+    descricao.value = produto.descricao;
+    preco.value = produto.preco;
+    tituloFormulario.textContent = 'Editar produto';
+    btnSalvar.textContent = 'Atualizar produto'
+    btnCancelar.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth'})
 }
 btnCancelar.addEventListener('click', limparFormulario)
 
