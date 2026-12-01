@@ -31,5 +31,55 @@ function formatarPreco(valor){
     return Number(valor).toLocaleString('pt-BR', { 
         style: 'currency',
         currency: 'BRL'
-    })
+    });
+}
+
+async function listarProdutos(){
+    try {
+        const resposta = await fetch(API_URL);
+        if(!resposta.ok) throw new Error('Não foi possivel listar os produtos')
+      
+            const produtos = await resposta.json();
+            listaProduto.innerHTML = '';
+
+            if(produtos.length === 0){
+                const linha = document.createElement('tr');
+                const coluna = document.createElement('td')
+                coluna.colSpan = 5;
+                cluna.textContent = 'Nenhum produto cadastrado';
+                linha.appendChild(coluna);
+                listaProduto.appendChild(linha);
+                return;
+            }
+
+            produtos.forEach((produto) => {
+                const linha = document.createElement('tr')
+
+                [produto.id, produto.nome, produto.descricao || '-', formatarPreco(produto.preco)]
+                 .forEach((valor) => {
+                    const coluna = document.createElement('td');
+                    coluna.textContent = valor;
+                    linha.appendChild(coluna);
+                 })
+
+                 const colunaAcoes = document.createElement('td');
+                 const grupoBotoes = document.createElement('div');
+                 grupoBotoes.className = 'acoes';
+
+                 const botaoEditar = document.createElement('button')
+                 botaoEditar.textContent = 'Editar';
+                 botaoEditar.type = 'button';
+                 botaoEditar.addEventListener =('click', () => prepararEdicao(produto))
+
+                 const botaoExcluir = document.createElement('button');
+                 botaoExcluir.textContent = 'Excluir';
+                 botaoExcluir.type = 'button';
+                 botaoExcluir.className = 'excluir'
+                 botaoExcluir.addEventListener('click', () => excluirProduto(produto.id));
+
+            })
+
+    } catch (error) {
+        
+    }
 }
