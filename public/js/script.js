@@ -46,7 +46,7 @@ async function listarProdutos(){
                 const linha = document.createElement('tr');
                 const coluna = document.createElement('td')
                 coluna.colSpan = 5;
-                cluna.textContent = 'Nenhum produto cadastrado';
+                coluna.textContent = 'Nenhum produto cadastrado';
                 linha.appendChild(coluna);
                 listaProduto.appendChild(linha);
                 return;
@@ -77,9 +77,15 @@ async function listarProdutos(){
                  botaoExcluir.className = 'excluir'
                  botaoExcluir.addEventListener('click', () => excluirProduto(produto.id));
 
+                 grupoBotoes.appendChild(botaoEditar, botaoExcluir);
+                 colunaAcoes.appendChild(grupoBotoes);
+                 linha.appendChild(colunaAcoes);
+
+                 listaProduto.appendChild(linha);
             })
 
-    } catch (error) {
-        
+    } catch (erro) {
+        mostrarMensagem(erro.mensagem, 'erro');
     }
 }
+
