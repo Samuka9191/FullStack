@@ -1,17 +1,17 @@
 const db = require('../config/database');
 const cripto = require('../utils/cripto.js');
 
-const cadastrar = async ({nome, email, senha, isAdmin}) => {
+const cadastrar = async ({nome, email, senha, isadmin}) => {
     const senhaHash = cripto.gerarHash(senha);
-    const [resultado] = db.query('INSERT INTO usuarios VALUES (DEFAULT, ?, ?, ?, ?)', 
-        [nome, email, senhaHash, isAdmin]
+    const [resultado] =  await db.query('INSERT INTO usuarios VALUES (DEFAULT, ?, ?, ?, ?)', 
+        [nome, email, senhaHash, isadmin]
     );
 
     return {
-        id: resultado.insertTd,
+        id: resultado.insertId,
         nome,
         email,
-        isAdmin
+        isadmin
     };
 };
 

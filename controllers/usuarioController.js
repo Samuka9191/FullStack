@@ -2,7 +2,7 @@ const usuarioModel = require('../models/usuarioModel')
 
 const cadastrar = async (req, res) => {
     try {
-        const usuario = await usuarioMode.cadastrar(req.body);
+        const usuario = await usuarioModel.cadastrar(req.body);
     }catch (err) {
         res.json(err.message).status(500).end();
     }
