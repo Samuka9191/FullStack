@@ -18,7 +18,7 @@ botaoEntrar.addEventListener("click", (event) => {
   }
 });
 
-// Limpa a mensagem quando começar a digitar novamente
+
 [campoEmail, campoSenha].forEach((campo) => {
   campo.addEventListener("input", () => {
     mensagemErro.textContent = "";
