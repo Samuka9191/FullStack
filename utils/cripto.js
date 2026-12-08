@@ -8,6 +8,8 @@ const gerarHash = (senha) => {
 
 const verificarSenha = (senha, senhaSalva) => {
     const [salt, hash] = senhaSalva.split(':');
+
+    const hashSalvo = cBuffer.from(hash, 'hex');
     const novaHash = crypto.scryptSync(senha, salt, 64).toString('hex');
     return crypto.timingSafeEqual(novaHash, Buffer.from(hash, 'hex'));
 };

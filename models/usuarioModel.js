@@ -1,9 +1,11 @@
 const db = require('../config/database');
 const cripto = require('../utils/cripto.js');
 
-const cadastrar = async ({nome, email, senha, isadmin}) => {
+const cadastrar = async ({ nome, email, senha, isadmin }) => {
     const senhaHash = cripto.gerarHash(senha);
-    const [resultado] =  await db.query('INSERT INTO usuarios VALUES (DEFAULT, ?, ?, ?, ?)', 
+
+    const [resultado] = await db.query(
+        'INSERT INTO usuarios VALUES (DEFAULT, ?, ?, ?, ?)',
         [nome, email, senhaHash, isadmin]
     );
 
@@ -16,23 +18,24 @@ const cadastrar = async ({nome, email, senha, isadmin}) => {
 };
 
 const login = async (email, senha) => {
-    const [linha] = await db.query('SELECT * FROM usuarios WHERE email = ?',
+    const [linha] = await db.query(
+        'SELECT * FROM usuarios WHERE email = ?',
         [email]
     );
 
-    if(linha.length() == 0){
+    if (linha.length === 0) {
         return [];
-    }else {
-        if(cripto.verificarSenha(senha, linha[0].senha) == true) {
-            delete linha[0].senha;
-            return linha;
-        }else {
-            return [];
-        }
     }
+
+    if (cripto.verificarSenha(senha, linha[0].senha)) {
+        delete linha[0].senha;
+        return linha;
+    }
+
+    return [];
 };
 
 module.exports = {
     cadastrar,
     login
-}
+};
