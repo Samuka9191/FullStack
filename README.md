@@ -11,3 +11,6 @@ Tela Login
 # Print da validação do front end
 
 # Print da tabela do Banco de dados onde armazena os usuários
+
+<img width="960" height="447" alt="Captura de tela 2026-12-08 101204" src="https://github.com/user-attachments/assets/622d7812-0caf-4a58-8af2-adf23703491e" />
+
