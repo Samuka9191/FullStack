@@ -16,10 +16,12 @@
 <img width="614" height="383" alt="Captura de tela 2026-12-08 101024" src="https://github.com/user-attachments/assets/1a666053-72b0-4359-a611-62e132a94d11" />
 
 ## Print da validação do front end
+<img width="886" height="374" alt="Captura de tela 2026-12-08 111008" src="https://github.com/user-attachments/assets/4c81e9df-cefa-4eb2-94da-8a5cb735db7b" />
+<img width="888" height="395" alt="Captura de tela 2026-12-08 111200" src="https://github.com/user-attachments/assets/cce0c3c3-f1a9-411e-a562-a55435cafd65" />
 
-<img width="668" height="386" alt="Captura de tela 2026-12-08 101542" src="https://github.com/user-attachments/assets/ea2ac3aa-7a7a-4277-abbc-4e682ffe16cf" />
 
 ## Print da tabela do Banco de dados onde armazena os usuários
 
-<img width="960" height="447" alt="Captura de tela 2026-12-08 101204" src="https://github.com/user-attachments/assets/622d7812-0caf-4a58-8af2-adf23703491e" />
+<img width="953" height="446" alt="Captura de tela 2026-12-08 111220" src="https://github.com/user-attachments/assets/76de6a0b-98f2-4364-8a73-368ca0706adb" />
+
 
